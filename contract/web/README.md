@@ -1,8 +1,10 @@
 # Bbillionaire site
 
-This static page is published with GitHub Pages from `contract/web`. It currently has no smart contract address or ABI configured.
+This static page is published with GitHub Pages from `contract/web`. It is configured for the BNB Smart Chain contract `0x7Da1BA505be5Bb6C9F045fBf181e00aCB3E9DC59`.
 
-To connect a contract again, add its address and ABI to the page and set the network the contract is deployed on.
+The contract address, ABI, and network are set directly in the page.
+
+`special-users.html` provides read-only user lookup and wallet-gated admin registration/status controls for the same contract.
 
 ## GitHub Pages deployment
 

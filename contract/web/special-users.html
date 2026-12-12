@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>Special Users | Bbillionaire</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      background: #0b1018;
+      color: #f5f2e9;
+      --gold: #e8bd72;
+      --muted: #8d99a9;
+      --border: rgba(224, 232, 241, .09);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: radial-gradient(ellipse at 82% 4%, rgba(114,91,54,.14), transparent 34rem), #0b1018; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: #f3d396; }
+    button, input, textarea { font: inherit; }
+    button { border: 0; border-radius: 11px; background: var(--gold); color: #1a1711; cursor: pointer; font-weight: 750; padding: 12px 18px; }
+    button:hover:not(:disabled) { background: #f3d396; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+    button.secondary { border: 1px solid var(--border); background: #202a37; color: #e8edf4; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(224,232,241,.12);
+      border-radius: 11px;
+      background: #0d141e;
+      color: #f5f2e9;
+      padding: 14px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus { border-color: rgba(232,189,114,.7); outline: none; }
+    label { display: block; margin: 16px 0 7px; color: #c3cad2; font-size: 11px; font-weight: 650; }
+    .shell { max-width: 1160px; margin: 0 auto; padding: 0 28px 52px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(232,189,114,.34); border-radius: 14px; color: var(--gold); font-size: 19px; font-weight: 850; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 3px; font-size: 17px; }
+    .brand-caption { margin: 0; color: #7e8998; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .status { display: none; margin: 0 0 18px; padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; background: #151d28; font-size: 13px; overflow-wrap: anywhere; }
+    .status.show { display: block; }
+    .status.error { border-color: rgba(239,112,132,.32); background: rgba(93,34,45,.26); color: #ffc4ce; }
+    .status.success { border-color: rgba(119,215,162,.28); background: rgba(31,83,55,.22); color: #baf0ce; }
+    .hero { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 32px; margin-bottom: 24px; border: 1px solid rgba(232,189,114,.13); border-radius: 22px; background: linear-gradient(112deg,#171d25,#202119); padding: 36px 40px; }
+    .eyebrow { margin-bottom: 16px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .hero h2 { margin-bottom: 12px; font-size: clamp(30px,4vw,46px); letter-spacing: -.055em; line-height: 1.08; }
+    .hero h2 span { color: var(--gold); }
+    .hero p { color: #9ba5b2; line-height: 1.65; }
+    .contract-box { border-left: 1px solid rgba(232,189,114,.19); padding-left: 25px; }
+    .contract-box code { display: block; margin: 10px 0 16px; color: #e4e6e1; font-size: 12px; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .card { border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(145deg,rgba(22,30,41,.96),rgba(17,24,34,.96)); padding: 24px; }
+    .card h2 { margin-bottom: 7px; font-size: 18px; }
+    .card-description { margin-bottom: 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .actions button { flex: 1 1 auto; }
+    .result { margin: 16px 0 0; border: 1px solid var(--border); border-radius: 12px; background: #0d141e; padding: 14px; color: #dce5fa; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .result:empty { display: none; }
+    .hint { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    footer { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; color: #778393; font-size: 10px; }
+    @media (max-width: 760px) {
+      .shell { padding: 0 17px 36px; }
+      header { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .header-actions { width: 100%; flex-wrap: wrap; }
+      .hero { grid-template-columns: 1fr; padding: 27px 24px; }
+      .contract-box { border-top: 1px solid rgba(232,189,114,.19); border-left: 0; padding: 16px 0 0; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">B</div>
+        <div><h1>Bbillionaire</h1><p class="brand-caption">SPECIAL USER CONTROLS</p></div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html">Dashboard</a>
+        <button id="connect-button" type="button">Connect wallet</button>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GCEarn · BNB Smart Chain</p>
+        <h2>Special user <span>administration.</span></h2>
+        <p>Look up user records and perform the contract’s admin registration and status actions from a connected wallet.</p>
+      </div>
+      <div class="contract-box">
+        <p>Contract address</p>
+        <code>0x7Da1BA505be5Bb6C9F045fBf181e00aCB3E9DC59</code>
+        <a href="https://bscscan.com/address/0x7Da1BA505be5Bb6C9F045fBf181e00aCB3E9DC59" target="_blank" rel="noopener">View on BscScan ↗</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Look up a user</h2>
+        <p class="card-description">Reads the on-chain user record, referrals, and admin role for the entered address.</p>
+        <label for="lookup-address">User address</label>
+        <input id="lookup-address" type="text" autocomplete="off" placeholder="0x...">
+        <div class="actions">
+          <button id="lookup-button" type="button">Look up user</button>
+          <button id="admin-list-button" class="secondary" type="button">List admins</button>
+        </div>
+        <pre id="lookup-result" class="result"></pre>
+      </article>
+
+      <article class="card">
+        <h2>Register a special user</h2>
+        <p class="card-description">Calls <code>adminRegisterUser</code>. The connected wallet must have admin permission.</p>
+        <label for="register-user">User address</label>
+        <input id="register-user" type="text" autocomplete="off" placeholder="0x...">
+        <label for="register-sponsor">Sponsor address</label>
+        <input id="register-sponsor" type="text" autocomplete="off" placeholder="0x...">
+        <div class="actions"><button id="register-button" type="button" disabled>Register user</button></div>
+        <p class="hint">Use the sponsor address that should be recorded for this user.</p>
+      </article>
+
+      <article class="card">
+        <h2>Set one user status</h2>
+        <p class="card-description">Calls <code>setUserStatus</code>. Status is the contract’s uint8 enum value.</p>
+        <label for="status-user">User address</label>
+        <input id="status-user" type="text" autocomplete="off" placeholder="0x...">
+        <label for="status-value">Status (uint8)</label>
+        <input id="status-value" type="number" min="0" max="255" step="1" placeholder="0">
+        <div class="actions"><button id="set-status-button" type="button" disabled>Set status</button></div>
+      </article>
+
+      <article class="card">
+        <h2>Set multiple user statuses</h2>
+        <p class="card-description">Calls <code>setUsersStatus</code>. Enter one address per line.</p>
+        <label for="bulk-status-users">User addresses</label>
+        <textarea id="bulk-status-users" placeholder="0x...&#10;0x..."></textarea>
+        <label for="bulk-status-value">Status (uint8)</label>
+        <input id="bulk-status-value" type="number" min="0" max="255" step="1" placeholder="0">
+        <div class="actions"><button id="bulk-status-button" type="button" disabled>Set all statuses</button></div>
+      </article>
+
+      <article class="card">
+        <h2>Bulk register users</h2>
+        <p class="card-description">Calls <code>adminBulkRegister</code>. Enter matching user and sponsor addresses on separate lines.</p>
+        <label for="bulk-users">User addresses (one per line)</label>
+        <textarea id="bulk-users" placeholder="0x...&#10;0x..."></textarea>
+        <label for="bulk-sponsors">Sponsor addresses (one per line)</label>
+        <textarea id="bulk-sponsors" placeholder="0x...&#10;0x..."></textarea>
+        <div class="actions"><button id="bulk-register-button" type="button" disabled>Register all users</button></div>
+      </article>
+    </section>
+
+    <footer>Contract actions require a compatible wallet and BNB Smart Chain Mainnet.</footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.5/ethers.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const ADDRESS = "0x7Da1BA505be5Bb6C9F045fBf181e00aCB3E9DC59";
+      const CHAIN_ID = 56n;
+      const CHAIN_HEX = "0x38";
+      const EXPLORER = "https://bscscan.com";
+      const RPC_URL = "https://bsc-dataseed.binance.org/";
+      const CONTRACT_ABI = [{"inputs":[{"internalType":"address","name":"_gcToken","type":"address"},{"internalType":"address","name":"_stableToken","type":"address"},{"internalType":"uint256","name":"_registrationFee","type":"uint256"},{"internalType":"uint256","name":"_directIncomeAmount","type":"uint256"}],"stateMutability":"nonpayable","type":"constructor"},{"inputs":[],"name":"ReentrancyGuardReentrantCall","type":"error"},{"inputs":[{"internalType":"address","name":"token","type":"address"}],"name":"SafeERC20FailedOperation","type":"error"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"admin","type":"address"}],"name":"AdminAdded","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"admin","type":"address"},{"indexed":false,"internalType":"enum GCEarn.AdminStatus","name":"status","type":"uint8"}],"name":"AdminStatusChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"depositIndex","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"totalEarned","type":"uint256"}],"name":"DepositClosed","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"index","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"gross","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fee","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"net","type":"uint256"}],"name":"DepositCreated","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"DirectIncomeAmountSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"DirectIncomeCredited","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Funded","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"FundsWithdrawnBySuperAdmin","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"rate","type":"uint256"}],"name":"GlobalRoiRateSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"bool","name":"enabled","type":"bool"}],"name":"IncomeCapEnabledSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"multiplier","type":"uint256"}],"name":"IncomeCapMultiplierSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"IncomeLost","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":false,"internalType":"uint256","name":"level","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint8","name":"token","type":"uint8"}],"name":"LevelIncomeCredited","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256[10]","name":"pcts","type":"uint256[10]"}],"name":"LevelIncomePercentsSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"bool","name":"paused","type":"bool"}],"name":"PauseSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"start","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"end","type":"uint256"}],"name":"PayoutWindowSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"bool","name":"enabled","type":"bool"}],"name":"PayoutsEnabledSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"pct","type":"uint256"}],"name":"RedepositFeeSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"fee","type":"uint256"}],"name":"RegistrationFeeSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"RewardGiven","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"RewardWithdrawn","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"depositIndex","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"credited","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"raw","type":"uint256"}],"name":"RoiCredited","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"interval","type":"uint256"}],"name":"RoiIntervalSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"prev","type":"address"},{"indexed":true,"internalType":"address","name":"next","type":"address"}],"name":"SuperAdminTransferred","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"address","name":"sponsor","type":"address"},{"indexed":true,"internalType":"address","name":"admin","type":"address"},{"indexed":false,"internalType":"uint256","name":"fee","type":"uint256"}],"name":"UserRegistered","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":false,"internalType":"uint256","name":"rate","type":"uint256"}],"name":"UserRoiRateSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":false,"internalType":"enum GCEarn.UserStatus","name":"status","type":"uint8"}],"name":"UserStatusChanged","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"pct","type":"uint256"}],"name":"WithdrawFeeSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":true,"internalType":"uint8","name":"token","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"gross","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"fee","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"net","type":"uint256"}],"name":"Withdrawn","type":"event"},{"inputs":[],"name":"BASIS_POINTS","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"INCOME_CAP_X","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_LEVELS","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_REDEPOSIT_FEE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_ROI_RATE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MAX_WITHDRAW_FEE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_REDEPOSIT_FEE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"MIN_WITHDRAW_FEE","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"acceptSuperAdmin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"addAdmin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address[]","name":"newUsers","type":"address[]"},{"internalType":"address[]","name":"sponsors","type":"address[]"}],"name":"adminBulkRegister","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"adminList","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"address","name":"sponsor","type":"address"}],"name":"adminRegisterUser","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"adminStatus","outputs":[{"internalType":"enum GCEarn.AdminStatus","name":"","type":"uint8"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"adminTeamCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address[]","name":"userList","type":"address[]"},{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"},{"internalType":"uint256","name":"amountEach","type":"uint256"}],"name":"bulkReward","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint8","name":"","type":"uint8"}],"name":"collectedFees","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"deposit","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"depositCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint8","name":"","type":"uint8"},{"internalType":"uint256","name":"","type":"uint256"}],"name":"depositRecords","outputs":[{"internalType":"uint256","name":"principal","type":"uint256"},{"internalType":"uint256","name":"earned","type":"uint256"},{"internalType":"uint256","name":"pending","type":"uint256"},{"internalType":"uint256","name":"lastRoiSettledAt","type":"uint256"},{"internalType":"bool","name":"closed","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"directIncomeAmount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint256","name":"","type":"uint256"}],"name":"directReferrals","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"fund","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"gcToken","outputs":[{"internalType":"contract IERC20","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"getAdmins","outputs":[{"internalType":"address[]","name":"","type":"address[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"}],"name":"getAllDeposits","outputs":[{"internalType":"uint256[]","name":"principals","type":"uint256[]"},{"internalType":"uint256[]","name":"caps","type":"uint256[]"},{"internalType":"uint256[]","name":"earneds","type":"uint256[]"},{"internalType":"uint256[]","name":"remainings","type":"uint256[]"},{"internalType":"uint256[]","name":"pendings","type":"uint256[]"},{"internalType":"bool[]","name":"closedFlags","type":"bool[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"}],"name":"getCapSummary","outputs":[{"internalType":"uint256","name":"_totalDeposited","type":"uint256"},{"internalType":"uint256","name":"_totalCap","type":"uint256"},{"internalType":"uint256","name":"_totalEarned","type":"uint256"},{"internalType":"uint256","name":"_totalRemaining","type":"uint256"},{"internalType":"uint256","name":"_openCount","type":"uint256"},{"internalType":"uint256","name":"_closedCount","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"},{"internalType":"uint256","name":"index","type":"uint256"}],"name":"getDeposit","outputs":[{"internalType":"uint256","name":"principal","type":"uint256"},{"internalType":"uint256","name":"cap","type":"uint256"},{"internalType":"uint256","name":"earned","type":"uint256"},{"internalType":"uint256","name":"remaining","type":"uint256"},{"internalType":"uint256","name":"pending","type":"uint256"},{"internalType":"uint256","name":"lastRoiSettledAt","type":"uint256"},{"internalType":"bool","name":"closed","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"}],"name":"getDepositCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"}],"name":"getDirectReferrals","outputs":[{"internalType":"address[]","name":"","type":"address[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"}],"name":"getEffectiveRoiRate","outputs":[{"internalType":"uint256","name":"rate","type":"uint256"},{"internalType":"uint256","name":"interval","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"}],"name":"getOpenDepositCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"}],"name":"getOpenDeposits","outputs":[{"internalType":"uint256[]","name":"indices","type":"uint256[]"},{"internalType":"uint256[]","name":"principals","type":"uint256[]"},{"internalType":"uint256[]","name":"remainingCap","type":"uint256[]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"giveReward","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"globalRoiRate","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"incomeCapEnabled","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"incomeCapMultiplier","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"isPayoutOpen","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"levelIncomePercents","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint8","name":"","type":"uint8"}],"name":"openDepositCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"paused","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"payoutEnd","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"payoutStart","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"payoutsEnabled","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"pendingSuperAdmin","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"redepositFeePercent","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"sponsor","type":"address"}],"name":"register","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"registrationFee","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint8","name":"","type":"uint8"}],"name":"rewardBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"roiInterval","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint8","name":"token","type":"uint8"},{"internalType":"uint256","name":"index","type":"uint256"}],"name":"roiTimeUntilNext","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"account","type":"address"},{"internalType":"enum GCEarn.AdminStatus","name":"status","type":"uint8"}],"name":"setAdminStatus","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"setDirectIncomeAmount","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"rate","type":"uint256"}],"name":"setGlobalRoiRate","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bool","name":"enabled","type":"bool"}],"name":"setIncomeCapEnabled","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"multiplier","type":"uint256"}],"name":"setIncomeCapMultiplier","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"level","type":"uint256"},{"internalType":"uint256","name":"pct","type":"uint256"}],"name":"setLevelIncomePercent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256[10]","name":"pcts","type":"uint256[10]"}],"name":"setLevelIncomePercents","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bool","name":"_paused","type":"bool"}],"name":"setPaused","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"start","type":"uint256"},{"internalType":"uint256","name":"end","type":"uint256"}],"name":"setPayoutWindow","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bool","name":"enabled","type":"bool"}],"name":"setPayoutsEnabled","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"pct","type":"uint256"}],"name":"setRedepositFeePercent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"fee","type":"uint256"}],"name":"setRegistrationFee","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"intervalSeconds","type":"uint256"}],"name":"setRoiInterval","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint256","name":"rate","type":"uint256"}],"name":"setUserRoiRate","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"enum GCEarn.UserStatus","name":"status","type":"uint8"}],"name":"setUserStatus","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address[]","name":"userList","type":"address[]"},{"internalType":"enum GCEarn.UserStatus","name":"status","type":"uint8"}],"name":"setUsersStatus","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"pct","type":"uint256"}],"name":"setWithdrawFeePercent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"stableToken","outputs":[{"internalType":"contract IERC20","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"superAdmin","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint8","name":"","type":"uint8"}],"name":"totalDeposited","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint8","name":"","type":"uint8"}],"name":"totalEarned","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"},{"internalType":"uint8","name":"","type":"uint8"}],"name":"totalPending","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"newAdmin","type":"address"}],"name":"transferSuperAdmin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"userRoiRate","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"users","outputs":[{"internalType":"address","name":"sponsor","type":"address"},{"internalType":"address","name":"createdByAdmin","type":"address"},{"internalType":"uint64","name":"registeredAt","type":"uint64"},{"internalType":"uint32","name":"directCount","type":"uint32"},{"internalType":"uint32","name":"teamCount","type":"uint32"},{"internalType":"bool","name":"exists","type":"bool"},{"internalType":"enum GCEarn.UserStatus","name":"status","type":"uint8"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"}],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"withdrawFeePercent","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"withdrawFunds","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"enum GCEarn.TokenType","name":"token","type":"uint8"}],"name":"withdrawReward","outputs":[],"stateMutability":"nonpayable","type":"function"}];
+
+      let provider;
+      let signer;
+      let contract;
+      let account;
+      const readProvider = new ethers.JsonRpcProvider(RPC_URL);
+      const readContract = new ethers.Contract(ADDRESS, CONTRACT_ABI, readProvider);
+      const $ = id => document.getElementById(id);
+      const connectButton = $("connect-button");
+
+      function report(message, type = "") {
+        const element = $("status");
+        element.textContent = message;
+        element.className = `status show${type ? ` ${type}` : ""}`;
+      }
+
+      function explain(error) {
+        return error?.shortMessage || error?.reason || error?.message || "Unknown contract error.";
+      }
+
+      function address(value) {
+        try {
+          return ethers.getAddress(value.trim());
+        } catch {
+          throw new Error(`Invalid address: ${value}`);
+        }
+      }
+
+      function lines(value) {
+        return value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      }
+
+      function statusValue(value) {
+        if (!/^\d+$/.test(value)) throw new Error("Status must be a whole number from 0 to 255.");
+        const number = Number(value);
+        if (number > 255) throw new Error("Status must be a whole number from 0 to 255.");
+        return number;
+      }
+
+      async function ensureBsc() {
+        let network = await provider.getNetwork();
+        if (network.chainId === CHAIN_ID) return;
+        try {
+          await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_HEX }] });
+        } catch (error) {
+          if (error.code !== 4902) throw error;
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [{
+              chainId: CHAIN_HEX,
+              chainName: "BNB Smart Chain",
+              nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+              rpcUrls: [RPC_URL],
+              blockExplorerUrls: [EXPLORER]
+            }]
+          });
+        }
+        network = await provider.getNetwork();
+        if (network.chainId !== CHAIN_ID) throw new Error("Switch your wallet to BNB Smart Chain Mainnet.");
+      }
+
+      async function connect() {
+        try {
+          if (!window.ethereum) throw new Error("No browser wallet found.");
+          provider = new ethers.BrowserProvider(window.ethereum);
+          await ensureBsc();
+          const accounts = await provider.send("eth_requestAccounts", []);
+          if (!accounts.length) throw new Error("The wallet did not provide an account.");
+          account = ethers.getAddress(accounts[0]);
+          signer = await provider.getSigner();
+          contract = new ethers.Contract(ADDRESS, CONTRACT_ABI, signer);
+          connectButton.textContent = `${account.slice(0,6)}…${account.slice(-4)}`;
+          connectButton.title = account;
+          document.querySelectorAll("#register-button,#set-status-button,#bulk-status-button,#bulk-register-button")
+            .forEach(button => { button.disabled = false; });
+          report(`Wallet connected: ${account}`, "success");
+        } catch (error) {
+          report(explain(error), "error");
+        }
+      }
+
+      async function lookup() {
+        try {
+          const user = address($("lookup-address").value);
+          const [record, referrals, adminStatus, superAdmin, pendingSuperAdmin] = await Promise.all([
+            readContract.users(user),
+            readContract.getDirectReferrals(user),
+            readContract.adminStatus(user),
+            readContract.superAdmin(),
+            readContract.pendingSuperAdmin()
+          ]);
+          const role = superAdmin.toLowerCase() === user.toLowerCase()
+            ? "Super admin"
+            : pendingSuperAdmin.toLowerCase() === user.toLowerCase()
+              ? "Pending super admin"
+              : "Not super admin";
+          $("lookup-result").textContent =
+            `User: ${user}\n` +
+            `Exists: ${record.exists}\n` +
+            `Status: ${record.status}\n` +
+            `Sponsor: ${record.sponsor}\n` +
+            `Created by admin: ${record.createdByAdmin}\n` +
+            `Registered at: ${record.registeredAt}\n` +
+            `Direct count: ${record.directCount}\n` +
+            `Team count: ${record.teamCount}\n` +
+            `Referrals: ${referrals.length ? referrals.join(", ") : "None"}\n` +
+            `Admin status: ${adminStatus}\n` +
+            `Role: ${role}`;
+          report("User record loaded.", "success");
+        } catch (error) {
+          $("lookup-result").textContent = explain(error);
+          report(explain(error), "error");
+        }
+      }
+
+      async function listAdmins() {
+        try {
+          const admins = await readContract.getAdmins();
+          $("lookup-result").textContent = admins.length ? admins.join("\n") : "No admins found.";
+          report("Admin list loaded.", "success");
+        } catch (error) {
+          report(explain(error), "error");
+        }
+      }
+
+      async function send(action, successMessage) {
+        try {
+          if (!contract || !account) throw new Error("Connect your wallet first.");
+          await ensureBsc();
+          report("Confirm the transaction in your wallet…");
+          const transaction = await action();
+          report(`Submitted: ${transaction.hash}. Waiting for confirmation…`);
+          await transaction.wait();
+          report(`${successMessage} Transaction: ${transaction.hash}`, "success");
+        } catch (error) {
+          report(explain(error), "error");
+        }
+      }
+
+      connectButton.addEventListener("click", connect);
+      $("lookup-button").addEventListener("click", lookup);
+      $("admin-list-button").addEventListener("click", listAdmins);
+      $("register-button").addEventListener("click", () => send(
+        () => contract.adminRegisterUser(address($("register-user").value), address($("register-sponsor").value)),
+        "User registered."
+      ));
+      $("set-status-button").addEventListener("click", () => send(
+        () => contract.setUserStatus(address($("status-user").value), statusValue($("status-value").value)),
+        "User status updated."
+      ));
+      $("bulk-status-button").addEventListener("click", () => send(
+        () => contract.setUsersStatus(lines($("bulk-status-users").value).map(address), statusValue($("bulk-status-value").value)),
+        "User statuses updated."
+      ));
+      $("bulk-register-button").addEventListener("click", () => send(() => {
+        const users = lines($("bulk-users").value).map(address);
+        const sponsors = lines($("bulk-sponsors").value).map(address);
+        if (users.length !== sponsors.length) throw new Error("User and sponsor lists must have the same number of addresses.");
+        return contract.adminBulkRegister(users, sponsors);
+      }, "Users registered."));
+
+      if (window.ethereum) {
+        window.ethereum.on("accountsChanged", () => window.location.reload());
+        window.ethereum.on("chainChanged", () => window.location.reload());
+      } else {
+        report("No browser wallet detected. Read-only lookup remains available.", "");
+      }
+    })();
+  </script>
+</body>
+</html>
